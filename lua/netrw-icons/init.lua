@@ -152,8 +152,8 @@ function M.setup(options)
 		error("[netrw-icons] No icon provider found");
 	end
 
-	vim.api.nvim_create_autocmd("BufModifiedSet", {
-		pattern = { "*" },
+	vim.api.nvim_create_autocmd("Filetype", {
+		pattern = { "netrw" },
 		group = vim.api.nvim_create_augroup("netrw_icons", { clear = false }),
 		callback = function(args)
 			if not (vim.bo and vim.bo.filetype == "netrw") then
